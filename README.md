@@ -17,6 +17,14 @@ Token and allow-list:
 - `BRIDGE_TOKEN` (required) — shared secret, loaded from the systemd EnvironmentFile (`~/.config/rakazo-opencode-bridge/env`, mode 0600).
 - `BRIDGE_ALLOW` (optional, default `127.0.0.1,::1,192.168.9.103`) — comma-separated allowed client IPs.
 - `PORT` (optional, default `18140`).
+- `MODEL` (optional in the tool call, default `opencode/big-pickle`).
+
+### Free-tier note
+
+The tool runs the OpenCode CLI, so it consumes OpenCode's free tier for the model it is given. The
+default is `opencode/big-pickle` because `opencode/beam-free` was returning `Free usage limit reached`
+at the time of writing; pass `model` explicitly when a different one has quota. A model with no quota
+fails fast with the upstream error in the tool result (exit code 1).
 
 ## Test
 

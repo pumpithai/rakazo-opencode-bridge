@@ -12,7 +12,7 @@ const ALLOW = (process.env.BRIDGE_ALLOW || "127.0.0.1,::1,192.168.9.103")
   .map((s) => s.trim())
   .filter(Boolean);
 const MAX_BODY = 1024 * 1024;
-const DEFAULT_MODEL = "opencode/beam-free";
+const DEFAULT_MODEL = "opencode/big-pickle";
 const DEFAULT_CWD = "/srv/zenith-dev/ZENITH";
 const DEFAULT_TIMEOUT = 300;
 const MAX_OUTPUT = 20000;
@@ -40,7 +40,9 @@ function runOpencode(args, cwd, timeoutMs) {
   return new Promise((resolve) => {
     let child;
     try {
-      child = spawn("opencode", args, { cwd, env: process.env, stdio: ["ignore", "pipe", "pipe"] });
+      const childEnv = { ...process.env };
+      delete childEnv.BRIDGE_TOKEN; // the bridge secret must not reach the spawned agent
+      child = spawn("opencode", args, { cwd, env: childEnv, stdio: ["ignore", "pipe", "pipe"] });
     } catch (e) {
       resolve({ code: -1, output: String(e), killed: false });
       return;

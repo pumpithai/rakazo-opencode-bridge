@@ -24,8 +24,9 @@ curl -sS -m 30 -X POST "${BASE}/mcp" "${HDR[@]}" \
 echo
 
 echo "== tools/call =="
+MODEL="${MODEL:-opencode/big-pickle}"
 OUT="$(curl -sS -m 300 -X POST "${BASE}/mcp" "${HDR[@]}" \
-  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"opencode_run","arguments":{"prompt":"Reply with exactly: BRIDGE_OK"}}}')"
+  -d "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"opencode_run\",\"arguments\":{\"prompt\":\"Reply with exactly: BRIDGE_OK\",\"model\":\"${MODEL}\"}}}")"
 printf '%s\n' "$OUT"
 
 if printf '%s' "$OUT" | grep -q "BRIDGE_OK"; then
