@@ -1,0 +1,15 @@
+[Unit]
+Description=Rakazo OpenCode Bridge (MCP)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/zenith-dev/projects/rakazo-opencode-bridge
+EnvironmentFile=%h/.config/rakazo-opencode-bridge/env
+ExecStart=/home/cloudm9n/.local/bin/node server.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
